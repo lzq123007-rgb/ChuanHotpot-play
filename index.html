@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>串串火锅大作战</title><link rel="icon" href="data:,">
+<style>
+html,body,canvas{margin:0;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
+body{background:#481a11;display:grid;place-items:center;box-sizing:border-box;height:100vh;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);container-type:size}
+canvas{display:block;width:min(100cqw,46.153846cqh)!important;height:min(100cqh,216.666667cqw)!important}
+#cover{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 44%,#fff1bc,#ffc56e 60%,#ef793e);display:grid;place-content:center;justify-items:center;color:#832515;font:bold 17px system-ui}
+h1{font-size:min(8vw,46px);text-shadow:0 3px #fff5c8;letter-spacing:.04em}
+progress{appearance:none;width:min(70vw,330px);height:19px;border:3px solid ivory;border-radius:12px;overflow:hidden;box-shadow:0 3px #b75929}
+progress::-webkit-progress-bar{background:#eaa556}progress::-webkit-progress-value{background:linear-gradient(#ff7531,#d52811)}
+</style></head>
+<body><canvas width="1080" height="2340" id="canvas"></canvas>
+<div id="cover"><svg width="180" height="140" viewBox="0 0 180 140" fill="none" stroke-linecap="round">
+<path stroke="#fff9e3" stroke-width="9" d="M62 49q-13-10 0-26M92 42q-14-10 0-31M121 49q-13-10 0-26"/>
+<path fill="#db3820" stroke="#7c2418" stroke-width="7" d="M18 70h144q-5 62-72 62T18 70Z"/>
+<ellipse cx="90" cy="71" rx="72" ry="17" fill="#ff9529" stroke="#7c2418" stroke-width="7"/>
+<path stroke="#ffd674" stroke-width="8" d="M46 101q12 14 38 15"/>
+</svg><h1>串串火锅大作战</h1><progress max="100" value="0" id="bar"></progress><p id="msg">正在备菜 0%</p></div>
+<script src="index.js"></script>
+<script>
+document.addEventListener('contextmenu',e=>e.preventDefault())
+const contexts=new Set()
+window.AudioContext=class extends AudioContext{
+ constructor(...a){super(...a);contexts.add(this)}
+}
+for(const event of ['pointerdown','touchend','keydown'])addEventListener(event,()=>{
+ for(const ctx of contexts) if(ctx.state!=='running'&&ctx.state!=='closed')ctx.resume()
+},true)
+const bar=document.getElementById('bar'),msg=document.getElementById('msg')
+const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8538464,"index.wasm":37685705},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}
+config.persistentPaths=[]
+const engine=new Engine(config)
+engine.startGame({onProgress:(n,t)=>{
+ bar.value=Math.max(bar.value,t?Math.floor(n/t*100):0)
+ msg.textContent='正在备菜 '+bar.value+'%'
+}}).catch(e=>{msg.textContent='加载失败，请使用支持 WebGL 2 的浏览器';console.error(e)})
+</script></body></html>
+
